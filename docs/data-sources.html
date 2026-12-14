@@ -21,9 +21,9 @@
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
   </style>
 <link rel="stylesheet" href="style.css">
-<meta name="description" content="6.1 Introduction  Aims The aims of this practical are to: Aim A Aim B Aim C  Application To achieve this, we’ll …  Data WorldClim temperature and precipitation data, available in [data/world-clim]...">
-<meta property="og:description" content="6.1 Introduction  Aims The aims of this practical are to: Aim A Aim B Aim C  Application To achieve this, we’ll …  Data WorldClim temperature and precipitation data, available in [data/world-clim]...">
-<meta name="twitter:description" content="6.1 Introduction  Aims The aims of this practical are to: Aim A Aim B Aim C  Application To achieve this, we’ll …  Data WorldClim temperature and precipitation data, available in [data/world-clim]...">
+<meta name="description" content="6.1 Introduction  Aims The aims of this practical are to: Gain experience with EDINA Digimap. Understanding how to select, subset, and download vector and raster datasets. Practice loading and...">
+<meta property="og:description" content="6.1 Introduction  Aims The aims of this practical are to: Gain experience with EDINA Digimap. Understanding how to select, subset, and download vector and raster datasets. Practice loading and...">
+<meta name="twitter:description" content="6.1 Introduction  Aims The aims of this practical are to: Gain experience with EDINA Digimap. Understanding how to select, subset, and download vector and raster datasets. Practice loading and...">
 </head>
 <body data-spy="scroll" data-target="#toc">
 
@@ -81,27 +81,27 @@
 </h3>
 <p>The aims of this practical are to:</p>
 <ol style="list-style-type: decimal">
-<li>Aim A</li>
-<li>Aim B</li>
-<li>Aim C</li>
+<li>Gain experience with EDINA <a href="https://digimap.edina.ac.uk/">Digimap</a>.</li>
+<li>Understanding how to select, subset, and download vector and raster datasets.</li>
+<li>Practice loading and visualising Digimap datasets using QGIS.</li>
 </ol>
 </div>
 <div id="application-5" class="section level3 unnumbered">
 <h3>Application<a class="anchor" aria-label="anchor" href="#application-5"><i class="fas fa-link"></i></a>
 </h3>
-<p>To achieve this, we’ll …</p>
+<p>To achieve this, we’ll download and investigate a range of datasets for <a href="https://www.english-heritage.org.uk/visit/places/housesteads-roman-fort-hadrians-wall/">Housesteads Roman Fort</a> and consider how these data influence our view of the landscape.</p>
 </div>
 <div id="data-8" class="section level3 unnumbered">
 <h3>Data<a class="anchor" aria-label="anchor" href="#data-8"><i class="fas fa-link"></i></a>
 </h3>
+<p>You will source all of the following data during the course of the practical:</p>
 <ul>
-<li>WorldClim temperature and precipitation data, available in [<code>data/world-clim</code>] [<a href="https://www.worldclim.org/data/index.html">Source</a>]</li>
+<li>Aerial Imagery (25 cm) [<a href="https://digimap.edina.ac.uk/help/our-maps-and-data/aerial_products/">Source</a>]</li>
+<li>LiDAR-derived digital surface model (1 m)[<a href="https://digimap.edina.ac.uk/help/our-maps-and-data/lidar_products/#digital-surface-model-composite">Source</a>]</li>
+<li>Land cover from the <a href="https://www.ceh.ac.uk/">UKCEH</a> Land Cover Map (2025) [<a href="https://www.ceh.ac.uk/data/ukceh-land-cover-maps">Source</a>]</li>
+<li>Roads from the Ordnance Survey Open Roads dataset [<a href="https://www.ordnancesurvey.co.uk/products/os-open-roads">Source</a>]</li>
+<li>Trees from the Bluesky National Tree Map™ [<a href="https://bluesky-world.com/ntm/">Source</a>]</li>
 </ul>
-</div>
-<div id="tools-4" class="section level3 unnumbered">
-<h3>Tools<a class="anchor" aria-label="anchor" href="#tools-4"><i class="fas fa-link"></i></a>
-</h3>
-<p><a href="https://doc.esri.com/en/arcgis-pro/latest/tool-reference/spatial-analyst/zonal-statistics-as-table.html?tabs=dialog">Zonal Statistics as Table</a> (Spatial Analyst)</p>
 <hr>
 </div>
 </div>
@@ -109,29 +109,269 @@
 <h2>
 <span class="header-section-number">6.2</span> Practical<a class="anchor" aria-label="anchor" href="#practical-5"><i class="fas fa-link"></i></a>
 </h2>
-<div id="data-9" class="section level3" number="6.2.1">
+<div id="digimap" class="section level3" number="6.2.1">
 <h3>
-<span class="header-section-number">6.2.1</span> Data<a class="anchor" aria-label="anchor" href="#data-9"><i class="fas fa-link"></i></a>
+<span class="header-section-number">6.2.1</span> Digimap<a class="anchor" aria-label="anchor" href="#digimap"><i class="fas fa-link"></i></a>
 </h3>
-<p>Download a range of layers from Digimap, for a particular area (information provided):</p>
+<p>To begin:</p>
+<blockquote>
+<p>Navigate to <a href="https://digimap.edina.ac.uk/" class="uri">https://digimap.edina.ac.uk/</a> and log in using your University credentials.</p>
+</blockquote>
+<p>If this is your first time using Digimap, or you haven’t accessed Digimap in a while, you may need to accept (or re-accept) Licence Agreements for the relevant Digimap collections. These outline the permitted use for each collection. For example, you can use the datasets for education or research purposes, provided you acknowledge the data owner (e.g., the Ordnance Survey) if publishing your work. You should not distribute the data to third parties.</p>
+<blockquote>
+<p>Navigate to <a href="https://digimap.edina.ac.uk/activate">License Agreements</a> and click “Ordnance Survey Collection”. <strong>Check</strong> <code>I Accept. By checking this box I agree to the terms of use for this collection.</code>, reading the terms and conditions at your leisure, and select the <strong>Purpose</strong> “Academic Works”.</p>
+</blockquote>
+<blockquote>
+<p>Repeat this process for the following collections, all of which we will use today:</p>
+<ol style="list-style-type: decimal">
+<li>Environment Collection</li>
+<li>Aerial Collection</li>
+<li>LiDAR Collection</li>
+</ol>
+</blockquote>
+</div>
+<div id="aerial-imagery" class="section level3" number="6.2.2">
+<h3>
+<span class="header-section-number">6.2.2</span> Aerial imagery<a class="anchor" aria-label="anchor" href="#aerial-imagery"><i class="fas fa-link"></i></a>
+</h3>
+<p>The first collection we are going to investigate (and ultimately download) is the <strong>Aerial Collection</strong>, which provides access to high quality aerial photography.</p>
+<blockquote>
+<p>On the horizontal navigation bar, click “Aerial” then “Aerial Digimap” under <em>View maps and download data</em>.</p>
+</blockquote>
+<p>As the name suggests…</p>
+<blockquote>
+<p>Search “Housesteads” and then select the one listed place… “Housesteads plantation”.</p>
+</blockquote>
+<p>There are lots of tool we can use here, including for drawing and measurement, but our focus is on downloading the data.</p>
+<blockquote>
+<p>Download Data → Aerial Imagery (Latest) → Check “High Resolution (25cm)” and check the “Show Availability Grid” symbol.</p>
+</blockquote>
+<p>Note there is higher resolution imagery available (12.5 cm) but to minimise the download size, we are using <em>slightly</em> lower resolution imagery.</p>
+<blockquote>
+<p>Select Area of Interest → Draw Rectangle and cover the four squares around the Roman Fort (<code>NY7869</code>, <code>NY7969</code>, <code>NY7868</code>, <code>NY7968</code>). This does <strong>not</strong> need to be perfect as any image tiles which <em>overlap</em> with your digitised shape will be selected.</p>
+</blockquote>
+<blockquote>
+<p>Press Add to Basket. We can add additional data at this stage, and download in bulk, but for now we will download the selected dataset only. For “Give this download a name: [Optional]”, I would recommend using a memorable and informative name to facilitate future use e.g., <code>housesteads_aerial_25cm</code>, which tell us the location (<code>housesteads</code>), the data type (<code>aerial</code> imagery) and even the image resolution (25 cm). Press “Request Download”.</p>
+</blockquote>
+<blockquote>
+<p>Check your email. You should receive a first email entitled <em>Your Digimap Data Order Has Been Received</em> and soon after<a class="footnote-ref" tabindex="0" data-toggle="popover" data-content="&lt;p&gt;This can be a little slow for large and/or complex downloads, so be patient!&lt;/p&gt;"><sup>1</sup></a> a second entitled <em>Your Digimap Data Order Is Ready For Download</em>. On the second, select “Download your data”, then “Download”.</p>
+</blockquote>
+<blockquote>
+<p>Copy the zipped directory to <code>GEOG10282/data</code> and extract all.</p>
+</blockquote>
+<blockquote>
+<p>Open QGIS.</p>
+</blockquote>
+<blockquote>
+<p>Select all four JPEG files and drag these into the QGIS Map View.</p>
+</blockquote>
+<p>These images are not georeferenced automatically. While the world file (<code>.jgw</code>) contains the geographic placement, scale, and rotation data, it does not contain the full CRS information. The simplest solution at the moment is to manually assign this.</p>
+<blockquote>
+<p>Click the question mark symbol next to one of the layer names in the Layers Panel (“<em>Layer has no coordinate reference system set!</em>”), search for <code>27700</code> and select the <a href="https://epsg.io/27700"><code>OSGB36 / British National Grid</code></a> Coordinate Reference System. Ensure this is highlighted in the table, and press “OK” to apply.</p>
+</blockquote>
+<blockquote>
+<p>Repeat this process for the other three image files. <code>OSGB36 / British National Grid</code> should now appear under “Recently Used Coordinate Reference Systems”.</p>
+</blockquote>
+<p>If successful, these images should now be <strong>georeferenced</strong> with the data placed in its correct geographic position. However, the Map View may now appear empty, because the images have been moved from their original default (and incorrect) positions.</p>
+<blockquote>
+<p>Right click one of the layers in the Layers Panel and use “Zoom to Layer(s)” to quickly move to the correct geographic location.</p>
+</blockquote>
+<p>You will notice, however, that the images look more “squished” than they were before. This is an example of <strong>distortion</strong>, which you will learn about in much more detail in later GIS units. For now, all we need to know is that while we have assigned the CRS for each image, the <strong>map</strong> CRS is using <a href="https://epsg.io/4326"><code>EPSG:4326</code></a>, which you will be able to see in the bottom right on the Status Bar (“Current CRS: EPSG:4326 - WGS 84”). While this is commonly used for <em>global</em> positioning, and is a key component of the U.S. military’s Global Positioning System (<a href="https://en.wikipedia.org/wiki/Global_Positioning_System">GPS</a>), it is more common to use a <strong>local</strong> CRS<a class="footnote-ref" tabindex="0" data-toggle="popover" data-content='&lt;p&gt;Other examples of coordinate reference systems for national-scale use include &lt;a href="https://epsg.io/29902"&gt;&lt;code&gt;EPSG:29902&lt;/code&gt;&lt;/a&gt; (Ireland), &lt;a href="https://epsg.io/28992"&gt;&lt;code&gt;EPSG:28992&lt;/code&gt;&lt;/a&gt; (Netherlands), &lt;a href="https://epsg.io/3812"&gt;&lt;code&gt;EPSG:3812&lt;/code&gt;&lt;/a&gt; (Belgium), &lt;a href="https://epsg.io/2056"&gt;&lt;code&gt;EPSG:2056&lt;/code&gt;&lt;/a&gt; (Switzerland and Lichtenstein), and so on.&lt;/p&gt;'><sup>2</sup></a> for national-scale mapping. <code>OSGB36 / British National Grid</code> is used for mapping in Great Britain.</p>
+<blockquote>
+<p>Click “EPSG:4326 - WGS 84 Project” in the Status Bar, select <code>OSGB36 / British National Grid</code> and then press Apply.</p>
+</blockquote>
+<div class="question">
+<p>What interesting features can you see in the aerial imagery?</p>
+</div>
+<div class="question">
+<p>How important is the <strong>resolution</strong> of the aerial imagery?</p>
+</div>
+<p>We are now going to repeat the above process to download and investigate other geographic data available on Digimap, and the different <strong>information</strong> they can provide.</p>
+</div>
+<div id="digital-elevation-models" class="section level3" number="6.2.3">
+<h3>
+<span class="header-section-number">6.2.3</span> Digital elevation models<a class="anchor" aria-label="anchor" href="#digital-elevation-models"><i class="fas fa-link"></i></a>
+</h3>
+<blockquote>
+<p>Return to the Digimap homepage → Lidar → Lidar Digimap.</p>
+</blockquote>
+<div class="note">
+<p>High-level explanation of LiDAR</p>
+</div>
+<blockquote>
+<p>Search “Housesteads” and then select the one listed place… “Housesteads plantation”.</p>
+</blockquote>
+<blockquote>
+<p>Under “Download Data”, open “Digital Surface Model (Composite)”.</p>
+</blockquote>
+<div class="note">
+<p>VERY high-level explanation of surface vs. elevation models, and first/last return…</p>
+</div>
+<blockquote>
+<p>Scroll to “England 1m (First Return)”, ensuring this is checked and the Availability Grid is visible. Download the visible area, for example by drawing a rectangle, or using “Use Tile Name” = <code>NY76NE</code>.</p>
+</blockquote>
+<blockquote>
+<p>Add to Basket, and then follow the instructions above, using an informative download name (e.g., <code>housesteads_dsm_1m</code>) and downloading the data via the email link and extracting in <code>GEOG10282/data</code>.</p>
+</blockquote>
+<blockquote>
+<p>In your downloaded (and extracted) directory, navigate to <code>england-dsm-fr-1m_6609492/ny</code> and locate <code>ny76ne_fz_dsm_1m.tif</code>. Drag-and-drop this into the QGIS Map View.</p>
+</blockquote>
+<blockquote>
+<p>In QGIS, Right Click → Properties → Symbology → Band Rendering → Set “Render Type” to <code>Singleband pseudocolour</code>. Under “Color Ramp”, update to a colour scale of your choice e.g., <code>Magma</code>.</p>
+</blockquote>
+<p>The DSM represents the elevation of the terrain as well as any surface features that are present (e.g., buildings, trees, walls, …). Sometimes it can be useful to create additional layers based on the DSM to see these more clearly.</p>
+<blockquote>
+<p>Raster → Analysis → Hillshade. For “Input layer”, use <code>ny76ne_fz_dsm_1m</code> and leave all other settings as the default. For now press <strong>Run</strong>, which saves the output to a temporary file (i.e., this will be lost when we close our QGIS project). If desired, the output layer can be saved to the data directory using the final setting entitled “Hillshade”.</p>
+</blockquote>
+<blockquote>
+<p>Raster → Analysis → Slope. For “Input layer”, use <code>ny76ne_fz_dsm_1m</code> and leave all other settings as the default. Press <strong>Run</strong>.</p>
+</blockquote>
+<p>As before, you can modify the symbology as desired.</p>
+<div class="question">
+<p>What can you learn from these layers that was difficult or impossible to see in the aerial imagery?</p>
+</div>
+<div class="question">
+<p>Does it change your opinion or understanding of the landscape?</p>
+</div>
+<div class="note">
+<p>Finish with discussion of the <strong>temporal</strong> nature of the data, as the “Sycamore Gap” tree is present in this dataset [376182.2,567728.9] but was <a href="https://www.bbc.co.uk/news/articles/c6295zv9101o">illegally felled</a> in 2023.</p>
+</div>
+</div>
+<div id="land-cover" class="section level3" number="6.2.4">
+<h3>
+<span class="header-section-number">6.2.4</span> Land Cover<a class="anchor" aria-label="anchor" href="#land-cover"><i class="fas fa-link"></i></a>
+</h3>
+<blockquote>
+<p>Return to the Digimap homepage → Environment → Environment Digimap.</p>
+</blockquote>
+<blockquote>
+<p>Search “Housesteads” and then select the one listed place… “Housesteads plantation”.</p>
+</blockquote>
+<blockquote>
+<p>Under “Download Data”, open “Land Cover Map Vector”.</p>
+</blockquote>
+<blockquote>
+<p>Scroll to the latest dataset, which is “2024 Great Britain” and ensure this is checked.</p>
+</blockquote>
+<blockquote>
+<p>Resize the map view to our study area and then use “Select Visible Area” and then “Add to Basket”. In the Basket, select <code>Geopackage</code> as the “Format”, use an informative download name (e.g., <code>housesteads_lcm2025_vector</code>) and then Request Download.</p>
+</blockquote>
+<blockquote>
+<p>Download the data from your email, extract in <code>GEOG10282/data</code>. In your downloaded directory, navigate to <code>lcm-2024-vec_6609537</code> and drag-and-drop <code>lcm-2024-vec_6609537.gpkg</code> into the QGIS Map View.</p>
+</blockquote>
+<div class="note">
+<p>Brief explanation of geopackages.</p>
+</div>
+<blockquote>
+<p>In the “Select Items to Add” window, click <code>lcm_2024</code> which should be the only item in the “Item” table and then “Add Layers”.</p>
+</blockquote>
+<blockquote>
+<p>Right click → Properties → Symbology → Categorized → “Value” = <code>_mode</code>, then Classify. Press “Apply” and then exit “Properties” to inspect the layer.</p>
+</blockquote>
+<p>The attribute <code>_mode</code> is listed in the Attribute Table for this layer (Right click → Open Attribute Table) and contains the relevant land cover class from the UKCEH. You can find these values in the documentation for the <a href="https://www.ceh.ac.uk/sites/default/files/2022-08/LCM2021ProductDocumentation.pdf?googsrc=ai-uk">UKCEH Land Cover Map for 2021</a> (Table 1) i.e., <code>1</code> = Broadleaf woodland, <code>2</code> = Coniferous woodland, and so on.</p>
+<p>We can improve our symbology by utilising a <strong>symbology file</strong> produced by UKCEH and included in our Digimap download.</p>
+<blockquote>
+<p>Right click → Properties → Symbology → Style → Load Style → File, three-dots (<code>...</code>) and select <code>lcm_vector.qml</code>, which can be found in <code>lcm-2024-vec_6609537/docs</code>. Press “Load Style” and then OK.</p>
+</blockquote>
+<p>The UKCEH style should now be visible in the Map View, and now with much more informative names in the Layers Panel.</p>
+<div class="question">
+<p>What kind of applications could this dataset be useful for?</p>
+</div>
+</div>
+<div id="ordnance-survey" class="section level3" number="6.2.5">
+<h3>
+<span class="header-section-number">6.2.5</span> Ordnance Survey<a class="anchor" aria-label="anchor" href="#ordnance-survey"><i class="fas fa-link"></i></a>
+</h3>
+<p>Finally we will explore some of the datasets available under Ordnance Survey licensing.</p>
+<blockquote>
+<p>Return to the Digimap homepage → Ordnance Survey → OS Digimap.</p>
+</blockquote>
+<blockquote>
+<p>Search “Housesteads” and then select the one listed place… “Housesteads plantation”.</p>
+</blockquote>
+<blockquote>
+<p>Under “Download Data”, open “Vector Data”, check “OS Open Roads” and then “Select Visible Area” and “Add to Basket” (Format = <code>GML3</code>).</p>
+</blockquote>
+<blockquote>
+<p>At this stage <strong>don’t</strong> “Request Download” but instead “Add More Data”, which will allow us to group our chosen layers into a single download.</p>
+</blockquote>
+<blockquote>
+<p>Under “National Tree Map”, select “National Tree Map” and “Add to Basket” (Format = <code>GeoPackage</code>). <strong>Now</strong> Request Download with a suitable name.</p>
+</blockquote>
+<blockquote>
+<p>Download the data from your email, extract in <code>GEOG10282/data</code>.</p>
+</blockquote>
+<p>In your downloaded directory, there should be separate directories for the data layers we selected previously (OS Open Roads, National Tree Map).</p>
+<blockquote>
+<p>Using the skills gained through the practical, add the relevant data layers to QGIS [<code>OSOpenRoads_NY.gml</code>; <code>ntm_6609882.gpkg</code>].</p>
+</blockquote>
+<p>For the OS Open Roads dataset, I would recommend loading <code>RoadLink</code> (LineString format), which contains lines representing the road network (rather than <code>RoadNode</code>, which represents junction locations).</p>
+<p>For the National Tree Map data, <code>Points</code> is a dataset of points representing tree locations, while <code>Canopy</code> and <code>Crowns</code> are datasets of polygons representing the tree canopy with varying degrees of <strong>generalisation</strong>.</p>
+<blockquote>
+<p>Use your skills to inspect the datasets. Forexample you could inspect the information in the Attribute Table or use the techniques introduced in the <a href="querying.html#querying">Spatial Querying</a> practical. You can also modify the symbologies to better understand the distribution of roads / trees within the landscape.</p>
+</blockquote>
+<div class="question">
+<p>What types of analysis could you use these datasets for?</p>
+</div>
+</div>
+<div id="digimap_summary" class="section level3" number="6.2.6">
+<h3>
+<span class="header-section-number">6.2.6</span> Summary<a class="anchor" aria-label="anchor" href="#digimap_summary"><i class="fas fa-link"></i></a>
+</h3>
+<p>As the practical draws to a close, it is worth noting that we have only explored a small amount of the available data on Digimap. You may want to look <em>under the surface</em> using <a href="https://digimap.edina.ac.uk/geology">data</a> from the <a href="https://www.bgs.ac.uk/">British Geological Survey</a>, look <em>into the past</em> with the <a href="https://digimap.edina.ac.uk/historic">Historic</a> map collections, or consider the <em>human story</em> (i.e., demographic, socio-economics) with data from the <a href="https://digimap.edina.ac.uk/society">Society</a> collection. Whatever your interests, you should now be able to search for, select, download, and investigate Digimap data for your future work.</p>
+<div class="note">
+<p>Key conclusions:</p>
 <ul>
-<li>Environment</li>
-<li>Land Cover</li>
-<li>Topography (brief mention of raster data, terrain + hydrological applications)</li>
-<li>Geology</li>
+<li>Range of datasets freely available on Digimap. You now have the skill to download and investigate the datsets.</li>
+<li>These data provide different information on the landscape i.e., thematically, resolution, time period.</li>
+<li>No excuse for bad maps in future assessments and dissertations, as you can download fantastic datasets, and know how to create <a href="intro_to_qgis.html#qgis_map_production">high-quality maps</a> in QGIS.</li>
 </ul>
-<p>What information do the layers provide?</p>
 </div>
 </div>
-<div id="resources-5" class="section level2" number="6.3">
+</div>
+<div id="extra" class="section level2" number="6.3">
 <h2>
-<span class="header-section-number">6.3</span> Resources<a class="anchor" aria-label="anchor" href="#resources-5"><i class="fas fa-link"></i></a>
+<span class="header-section-number">6.3</span> Extra<a class="anchor" aria-label="anchor" href="#extra"><i class="fas fa-link"></i></a>
+</h2>
+<p>In this unit we are largely working with <strong>vector</strong> data (i.e., points, lines, polygons). Today we have introduced <strong>raster</strong> data, including layers derived from <em>remote sensing</em>, including aerial imagery (<code>ny7868_rgb_250_04.jpg</code>) and digital surface models (<code>ny76ne_fz_dsm_1m.tif</code>). You can learn more about remote sensing approaches in future units, including <a href="">Spatial Thinking with GIS</a> in Year 2, and across a range of units at MSc level, including <a href="">Environmental Remote Sensing</a>. Handling and modelling raster data is also a key part of <a href="">Understanding GIS</a> in Year 3.<br>
+For those who are interested in exploring remotely-sensed layers further:</p>
+<blockquote>
+<p>Go to <a href="https://livingatlas.arcgis.com/sentinel2explorer/" class="uri">https://livingatlas.arcgis.com/sentinel2explorer/</a></p>
+</blockquote>
+<div class="note">
+<p>Explanation of what this is.</p>
+</div>
+<blockquote>
+<p>Search for <code>Loch Morlich</code> (Inverness, Scotland, GBR)</p>
+</blockquote>
+<blockquote>
+<p>Use Explore → Find a Scene → August 12, 2026 (~50% cloud cover)</p>
+</blockquote>
+<blockquote>
+<p>Under Renderer, explore the different imagery types available e.g., <code>Color IR</code> (Color Infrared)</p>
+</blockquote>
+<p>The Color Infrared composite is created using the near-infrared, red, and green channels, which provide stronger contrast among vegetation, water, exposed surfaces, and areas affected by hazards than visible imagery alone. Healthy vegetation typically appears red, water appears dark blue to black, and burned or sparsely vegetated areas often appear dark or muted [<a href="https://science.data.nasa.gov/disasters/data-gallery/sentinel-2-color-infrared?googsrc=ai-uk">Source</a>]</p>
+<blockquote>
+<p>Change to August 15, 2025 to understand the extent of the <a href="https://group.rspb.org.uk/abernethy/news-blogs/blog/wildfire-recovery-fund-launched/">Abernethy wildfire</a></p>
+</blockquote>
+<p>Feel free to explore different locations and imagery types.</p>
+<blockquote>
+<p>Use Explore → Dynamic and explore the “Interesting Places”</p>
+</blockquote>
+<blockquote>
+<p>Zoom to a location of interest, use Animate → press “Add a scene” and choose your start date and rendener e.g., <a href="https://www.earthdata.nasa.gov/topics/land-surface/normalized-difference-vegetation-index-ndvi">NDVI</a>. Modify the cloud cover percentage to include/exclude images e.g., those less than 30% cloud cover are filled squares, with empty squares for those greater than 30%. Press “Add a scene” again and repeat the above process to include additional images (e.g., each month across a year).</p>
+</blockquote>
+</div>
+<div id="resources-5" class="section level2" number="6.4">
+<h2>
+<span class="header-section-number">6.4</span> Resources<a class="anchor" aria-label="anchor" href="#resources-5"><i class="fas fa-link"></i></a>
 </h2>
 <ul>
 <li>Devillers, R., and Jeansoulin, R. (<a href="https://doi.org/10.1002/9780470612156.ch2">2006</a>) Spatial Data Quality: Concepts, in Devillers, R., and Jeansoulin, R. (eds) <em>Fundamentals of Spatial Data Quality</em>.</li>
 </ul>
 </div>
 </div>
+
   <div class="chapter-nav">
 <div class="prev"><a href="visualisation.html"><span class="header-section-number">5</span> Visualisation</a></div>
 <div class="next"><a href="participatory.html"><span class="header-section-number">7</span> Participatory GIS</a></div>
@@ -144,13 +384,20 @@
 <li><a class="nav-link" href="#aims-5">Aims</a></li>
 <li><a class="nav-link" href="#application-5">Application</a></li>
 <li><a class="nav-link" href="#data-8">Data</a></li>
-<li><a class="nav-link" href="#tools-4">Tools</a></li>
 </ul>
 </li>
 <li>
-<a class="nav-link" href="#practical-5"><span class="header-section-number">6.2</span> Practical</a><ul class="nav navbar-nav"><li><a class="nav-link" href="#data-9"><span class="header-section-number">6.2.1</span> Data</a></li></ul>
+<a class="nav-link" href="#practical-5"><span class="header-section-number">6.2</span> Practical</a><ul class="nav navbar-nav">
+<li><a class="nav-link" href="#digimap"><span class="header-section-number">6.2.1</span> Digimap</a></li>
+<li><a class="nav-link" href="#aerial-imagery"><span class="header-section-number">6.2.2</span> Aerial imagery</a></li>
+<li><a class="nav-link" href="#digital-elevation-models"><span class="header-section-number">6.2.3</span> Digital elevation models</a></li>
+<li><a class="nav-link" href="#land-cover"><span class="header-section-number">6.2.4</span> Land Cover</a></li>
+<li><a class="nav-link" href="#ordnance-survey"><span class="header-section-number">6.2.5</span> Ordnance Survey</a></li>
+<li><a class="nav-link" href="#digimap_summary"><span class="header-section-number">6.2.6</span> Summary</a></li>
+</ul>
 </li>
-<li><a class="nav-link" href="#resources-5"><span class="header-section-number">6.3</span> Resources</a></li>
+<li><a class="nav-link" href="#extra"><span class="header-section-number">6.3</span> Extra</a></li>
+<li><a class="nav-link" href="#resources-5"><span class="header-section-number">6.4</span> Resources</a></li>
 </ul>
 
       <div class="book-extra">

@@ -8,36 +8,247 @@
 
 The aims of this practical are to:
 
-1. Aim A
-2. Aim B
-3. Aim C
+1. Gain experience with EDINA [Digimap](https://digimap.edina.ac.uk/).
+2. Understanding how to select, subset, and download vector and raster datasets. 
+3. Practice loading and visualising Digimap datasets using QGIS.
 
 ### Application {.unnumbered}
 
-To achieve this, we'll ...
+To achieve this, we'll download and investigate a range of datasets for [Housesteads Roman Fort](https://www.english-heritage.org.uk/visit/places/housesteads-roman-fort-hadrians-wall/) and consider how these data influence our view of the landscape.   
 
 ### Data {.unnumbered}
 
--   WorldClim temperature and precipitation data, available in [`data/world-clim`] [[Source](https://www.worldclim.org/data/index.html)]
+You will source all of the following data during the course of the practical:
 
-### Tools {.unnumbered}
-
-[Zonal Statistics as Table](https://doc.esri.com/en/arcgis-pro/latest/tool-reference/spatial-analyst/zonal-statistics-as-table.html?tabs=dialog) (Spatial Analyst)
+- Aerial Imagery (25 cm) [[Source](https://digimap.edina.ac.uk/help/our-maps-and-data/aerial_products/)]
+- LiDAR-derived digital surface model (1 m)[[Source](https://digimap.edina.ac.uk/help/our-maps-and-data/lidar_products/#digital-surface-model-composite)]
+- Land cover from the [UKCEH](https://www.ceh.ac.uk/) Land Cover Map (2025) [[Source](https://www.ceh.ac.uk/data/ukceh-land-cover-maps)]
+- Roads from the Ordnance Survey Open Roads dataset [[Source](https://www.ordnancesurvey.co.uk/products/os-open-roads)]
+- Trees from the Bluesky National Tree Map™ [[Source](https://bluesky-world.com/ntm/)]
 
 ------------------------------------------------------------------------
 
 ## Practical
 
-### Data
+### Digimap
 
-Download a range of layers from Digimap, for a particular area (information provided):
+To begin:
 
-- Environment
-- Land Cover
-- Topography (brief mention of raster data, terrain + hydrological applications)
-- Geology
+> Navigate to https://digimap.edina.ac.uk/ and log in using your University credentials.
 
-What information do the layers provide?
+If this is your first time using Digimap, or you haven't accessed Digimap in a while, you may need to accept (or re-accept) Licence Agreements for the relevant Digimap collections. These outline the permitted use for each collection. For example, you can use the datasets for education or research purposes, provided you acknowledge the data owner (e.g., the Ordnance Survey) if publishing your work. You should not distribute the data to third parties. 
+
+> Navigate to [License Agreements](https://digimap.edina.ac.uk/activate) and click "Ordnance Survey Collection". **Check** `I Accept. By checking this box I agree to the terms of use for this collection.`, reading the terms and conditions at your leisure, and select the **Purpose** "Academic Works".
+
+> Repeat this process for the following collections, all of which we will use today:
+>
+> 1. Environment Collection
+> 2. Aerial Collection
+> 3. LiDAR Collection 
+
+### Aerial imagery
+
+The first collection we are going to investigate (and ultimately download) is the **Aerial Collection**, which provides access to high quality aerial photography. 
+
+> On the horizontal navigation bar, click "Aerial" then "Aerial Digimap" under *View maps and download data*. 
+
+As the name suggests... 
+
+> Search "Housesteads" and then select the one listed place... "Housesteads plantation". 
+
+There are lots of tool  we can use here, including for drawing and measurement, but our focus is on downloading the data.
+
+> Download Data &rarr; Aerial Imagery (Latest) &rarr; Check "High Resolution (25cm)" and check the "Show Availability Grid" symbol. 
+
+Note there is higher resolution imagery available (12.5 cm) but to minimise the download size, we are using *slightly* lower resolution imagery.
+
+> Select Area of Interest &rarr; Draw Rectangle and cover the four squares around the Roman Fort (`NY7869`, `NY7969`, `NY7868`, `NY7968`). This does **not** need to be perfect as any image tiles which *overlap* with your digitised shape will be selected. 
+
+> Press Add to Basket. We can add additional data at this stage, and download in bulk, but for now we will download the selected dataset only. For "Give this download a name:  [Optional]", I would  recommend using a memorable and informative name to facilitate future use e.g.,  `housesteads_aerial_25cm`, which tell us the location (`housesteads`), the data type (`aerial` imagery) and even the image resolution (25 cm). Press "Request Download". 
+
+> Check your email. You should receive a first email entitled *Your Digimap Data Order Has Been Received* and soon after[^download_delay] a second entitled *Your Digimap Data Order Is Ready For Download*. On the second, select "Download your data",  then "Download".  
+
+> Copy the zipped directory to `GEOG10282/data` and extract all.  
+
+> Open QGIS.
+
+> Select all four JPEG files and drag these into the QGIS Map View.  
+
+These images are not georeferenced automatically. While the world file (`.jgw`) contains the geographic placement, scale, and rotation data, it  does not contain the full CRS information. The simplest solution at the moment is to manually assign this. 
+
+> Click the question mark symbol next to one of the layer names in the Layers Panel ("*Layer has no coordinate reference system set!*"), search for `27700` and select the [`OSGB36 / British National Grid`](https://epsg.io/27700) Coordinate Reference System. Ensure this is highlighted in the table, and press "OK" to apply. 
+
+> Repeat this process for the other three image files. `OSGB36 / British National Grid` should now appear under "Recently Used Coordinate Reference Systems". 
+
+If successful, these images should now be **georeferenced** with the data placed in its correct geographic position. However, the Map View may now appear empty, because the images have been moved from their original default (and incorrect) positions.
+
+> Right click one of the layers in the Layers Panel and use "Zoom to Layer(s)" to quickly move to the correct geographic location. 
+
+You will notice, however, that the images look more "squished" than they were before. This is an example of **distortion**, which you will learn about in much more detail in later GIS units. For now, all we need to know is that while we have assigned the CRS for each image, the **map** CRS is using [`EPSG:4326`](https://epsg.io/4326), which you will be able to see in the bottom right on the Status Bar ("Current CRS: EPSG:4326 - WGS 84"). While this is commonly used for *global* positioning, and is a key component of the U.S. military's Global Positioning System ([GPS](https://en.wikipedia.org/wiki/Global_Positioning_System)), it is more common to use a **local** CRS[^local_crs] for national-scale mapping. `OSGB36 / British National Grid` is used for mapping in Great Britain.
+
+> Click "EPSG:4326 - WGS 84 Project" in the Status Bar, select `OSGB36 / British National Grid` and then press Apply.
+
+[^local_crs]: Other examples of coordinate reference systems for national-scale use include [`EPSG:29902`](https://epsg.io/29902) (Ireland), [`EPSG:28992`](https://epsg.io/28992) (Netherlands), [`EPSG:3812`](https://epsg.io/3812) (Belgium), [`EPSG:2056`](https://epsg.io/2056) (Switzerland and Lichtenstein), and so on. 
+
+::: question
+What interesting features can you see in the aerial imagery?
+:::
+
+::: question
+How important is the **resolution** of the aerial imagery?
+:::
+
+[^download_delay]: This can be a little slow for large and/or complex downloads, so be patient!  
+
+We are now going to repeat the above process to download and investigate other geographic data available on Digimap, and the different **information** they can provide.
+
+### Digital elevation models
+
+> Return to the Digimap homepage &rarr; Lidar &rarr; Lidar Digimap.
+
+::: note
+High-level explanation of LiDAR
+:::
+
+> Search "Housesteads" and then select the one listed place... "Housesteads plantation".
+
+> Under "Download Data", open "Digital Surface Model (Composite)".
+
+::: note
+VERY high-level explanation of surface vs. elevation models, and first/last return... 
+:::
+
+> Scroll to "England 1m  (First Return)", ensuring this is checked and the Availability Grid is visible. Download the visible area, for example by drawing a rectangle, or using "Use Tile Name" = `NY76NE`. 
+
+> Add to Basket, and then follow the instructions above, using an informative download name  (e.g., `housesteads_dsm_1m`)  and downloading the data via the email link and extracting in `GEOG10282/data`. 
+
+> In your downloaded (and extracted) directory, navigate to `england-dsm-fr-1m_6609492/ny` and locate `ny76ne_fz_dsm_1m.tif`. Drag-and-drop this into the QGIS Map View. 
+
+> In QGIS, Right Click &rarr; Properties &rarr; Symbology &rarr; Band Rendering &rarr; Set "Render Type" to `Singleband pseudocolour`. Under "Color Ramp", update to a colour scale of your choice e.g., `Magma`.
+
+The DSM represents the elevation of the terrain as well as any surface features that are present (e.g., buildings, trees, walls, ...). Sometimes it can be useful to create additional layers based on the DSM to see these more clearly.  
+
+> Raster &rarr; Analysis &rarr; Hillshade. For "Input layer", use `ny76ne_fz_dsm_1m` and leave all other settings as the default. For now press **Run**, which saves the output to a temporary file (i.e., this will be lost when we close our QGIS project). If desired, the output layer can be saved to the data directory using the final setting entitled "Hillshade". 
+
+> Raster &rarr; Analysis &rarr; Slope. For "Input layer", use `ny76ne_fz_dsm_1m` and leave all other settings as the default. Press **Run**. 
+
+As before, you can modify the symbology as desired. 
+
+::: question
+What can you learn from these layers that was difficult or impossible to see in the aerial imagery? 
+:::
+
+::: question
+Does it change your opinion or understanding of the landscape?  
+:::
+
+::: note
+Finish with discussion of the **temporal** nature of the data, as the "Sycamore Gap" tree is present in this dataset [376182.2,567728.9] but was [illegally felled](https://www.bbc.co.uk/news/articles/c6295zv9101o) in 2023. 
+:::
+
+### Land Cover
+
+> Return to the Digimap homepage &rarr; Environment &rarr; Environment Digimap.
+
+> Search "Housesteads" and then select the one listed place... "Housesteads plantation".
+
+> Under "Download Data", open "Land Cover Map Vector".
+
+> Scroll to the latest dataset, which is "2024 Great Britain" and ensure this is checked. 
+
+> Resize the map view to our study area and then use "Select Visible Area" and then "Add to Basket". In the Basket, select `Geopackage` as the "Format", use an informative download name (e.g., `housesteads_lcm2025_vector`) and then Request Download. 
+
+> Download the data from your email, extract in `GEOG10282/data`. In your downloaded directory, navigate to `lcm-2024-vec_6609537` and drag-and-drop `lcm-2024-vec_6609537.gpkg` into the QGIS Map View. 
+
+::: note
+Brief explanation of geopackages. 
+::: 
+
+> In the "Select Items to Add" window, click `lcm_2024` which should be the only item in the "Item" table and then "Add Layers". 
+
+> Right click &rarr; Properties &rarr; Symbology &rarr; Categorized &rarr; "Value" = `_mode`, then Classify. Press "Apply" and then exit "Properties" to inspect the layer.
+
+The attribute `_mode` is listed in the Attribute Table for this layer (Right click &rarr; Open Attribute Table) and contains the relevant land cover class from the UKCEH. You can find these values in the documentation for the [UKCEH Land Cover Map for 2021](https://www.ceh.ac.uk/sites/default/files/2022-08/LCM2021ProductDocumentation.pdf?googsrc=ai-uk) (Table 1) i.e., `1` = Broadleaf woodland, `2` = Coniferous woodland, and so on. 
+
+We can improve our symbology by utilising a **symbology file** produced by UKCEH and included in our Digimap download.  
+
+> Right click &rarr; Properties &rarr; Symbology &rarr; Style &rarr; Load Style &rarr; File, three-dots (`...`) and select `lcm_vector.qml`, which can be found in `lcm-2024-vec_6609537/docs`. Press "Load Style" and then OK. 
+
+The UKCEH style should now be visible in the Map View, and now with much more informative names in the Layers Panel. 
+
+::: question
+What kind of applications could this dataset be useful for?
+:::
+
+### Ordnance Survey
+
+Finally we will explore some of the datasets available under Ordnance Survey licensing. 
+
+> Return to the Digimap homepage &rarr; Ordnance Survey &rarr; OS Digimap.
+
+> Search "Housesteads" and then select the one listed place... "Housesteads plantation".
+
+> Under "Download Data", open "Vector Data", check "OS Open Roads" and then "Select Visible Area" and "Add to Basket" (Format = `GML3`).
+
+> At this stage **don't** "Request  Download" but  instead "Add More Data", which will allow us to group our chosen layers into a single download. 
+
+> Under "National Tree Map", select "National Tree Map" and "Add to Basket" (Format = `GeoPackage`). **Now** Request Download with a suitable name.
+
+> Download the data from your email, extract in `GEOG10282/data`. 
+
+In your downloaded directory, there should be separate directories for the data layers we selected previously (OS Open Roads, National Tree Map). 
+
+> Using the skills gained through the practical, add the relevant data layers to QGIS [`OSOpenRoads_NY.gml`; `ntm_6609882.gpkg`]. 
+
+For the OS Open Roads dataset, I would recommend loading `RoadLink` (LineString format), which contains lines representing the road network (rather than `RoadNode`, which represents junction locations). 
+
+For the National Tree Map data, `Points` is a dataset of points representing tree locations, while `Canopy` and `Crowns` are datasets of polygons representing the tree canopy with varying degrees of **generalisation**. 
+
+> Use your skills to inspect the datasets. Forexample you could inspect the information in the Attribute Table or use the techniques introduced in the [Spatial Querying](#querying) practical. You can also modify the symbologies to better understand the distribution of roads / trees within the landscape.
+
+::: question
+What types of analysis could you use these datasets for?
+:::
+
+### Summary {#digimap_summary}
+
+As the practical draws to a close, it is worth noting that we have only explored a small amount of the available data on Digimap. You may want to look *under the surface* using [data](https://digimap.edina.ac.uk/geology) from the [British Geological Survey](https://www.bgs.ac.uk/), look *into the past* with the [Historic](https://digimap.edina.ac.uk/historic) map collections, or consider the *human story* (i.e., demographic, socio-economics) with data from the [Society](https://digimap.edina.ac.uk/society) collection. Whatever your interests, you should now be able to search for, select, download, and investigate Digimap data for your future work. 
+
+::: note
+Key conclusions:
+
+- Range of datasets freely available on Digimap. You now have the skill to download and investigate the datsets.
+- These data provide different information on the landscape i.e., thematically, resolution, time period. 
+- No excuse for bad maps in future assessments and dissertations, as you can download fantastic datasets, and know how to create [high-quality maps](#qgis_map_production) in QGIS.
+:::
+
+
+## Extra
+
+In this unit we are largely working with **vector** data (i.e., points, lines, polygons). Today we have introduced **raster** data, including layers derived from *remote sensing*, including aerial imagery (`ny7868_rgb_250_04.jpg`) and digital surface models (`ny76ne_fz_dsm_1m.tif`). You can learn more about remote sensing approaches in future units, including [Spatial Thinking with GIS]() in Year 2, and across a range of units at MSc level, including [Environmental Remote Sensing](). Handling and modelling raster data is also a key part of [Understanding GIS]() in Year 3.  
+For those who are interested in exploring remotely-sensed layers further: 
+
+> Go to https://livingatlas.arcgis.com/sentinel2explorer/ 
+
+::: note
+Explanation of what this is.
+:::
+
+> Search for `Loch Morlich` (Inverness, Scotland, GBR)
+
+> Use Explore &rarr; Find a Scene &rarr; August 12, 2026 (~50% cloud cover)
+
+> Under Renderer, explore the different imagery types available e.g., `Color IR` (Color  Infrared)
+
+The Color Infrared composite is created using the near-infrared, red, and green channels, which provide stronger contrast among vegetation, water, exposed surfaces, and areas affected by hazards than visible imagery alone. Healthy vegetation typically appears red, water appears dark blue to black, and burned or sparsely vegetated areas often appear dark or muted [[Source](https://science.data.nasa.gov/disasters/data-gallery/sentinel-2-color-infrared?googsrc=ai-uk)]
+
+> Change to August 15, 2025 to understand the extent of the [Abernethy wildfire](https://group.rspb.org.uk/abernethy/news-blogs/blog/wildfire-recovery-fund-launched/)
+
+Feel free to explore different locations and imagery types. 
+
+> Use Explore &rarr; Dynamic and explore the "Interesting Places" 
+
+> Zoom to a location of interest, use Animate &rarr; press "Add a scene" and choose your start date and rendener e.g., [NDVI](https://www.earthdata.nasa.gov/topics/land-surface/normalized-difference-vegetation-index-ndvi). Modify the cloud cover percentage to include/exclude images e.g., those less than 30% cloud cover are filled squares, with empty squares for those greater than 30%. Press "Add a scene" again and repeat the above process to include additional images (e.g., each month across a year). 
 
 ## Resources
 

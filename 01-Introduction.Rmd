@@ -166,7 +166,7 @@ Unlike line data, with polygons (and points) we can edit both the fill color and
 
 > Using the skills you've developed so far, modifying the symbology of the `river` and `canals` layers. 
 
-### Map production
+### Map production {#qgis_map_production}
 
 > Project &rarr; New Print Layout &rarr; Enter a name e.g., `Week_1_map`.
 

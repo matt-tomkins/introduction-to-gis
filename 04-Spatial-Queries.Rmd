@@ -30,7 +30,26 @@ To achieve this, we'll ...
 
 ### Data
 
-Using point data from previous practical:
+Using point and poylgon data from previous practical:
+
+[1] Extract (OverPassTurbo) or digitise historic train lines
+
+Possibly; 1881 England, Wales and Scotland Rail Lines
+https://reshare.ukdataservice.ac.uk/852993/
+
+[2] Industrial areas
+e.g., https://www.antiquemapsandprints.com/products/manchester-plan-1945-existing-industrial-areas-1945-old-vintage-map-chart-p-6-055115?srsltid=AY6E962u24i5k7vlNEP0LPReVbD8TCMcV8MYPxuSy34DML4txdjFio2b
+
+Manchester and District Regional Planning Committee: Existing Industrial Areas
+
+[3] Distant from train (store as variable)
+
+[4] Distance from river (store as variable)
+
+[5] Distance from industrialarea (store as variable)
+
+
+
 
 [A] Select by Location?
 [1] Distance to rail network / road network (numeric)
@@ -38,6 +57,8 @@ Using point data from previous practical:
 
 Select by Location (within, )
 Select with distance (river, railways...)
+
+Summary statistics...
 
 ... number of buildings
 ... total building area?
